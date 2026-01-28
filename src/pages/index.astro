@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// const stack = [
+//   'TypeScript', 'React', 'Next.js', 'NestJS', 'GraphQL', 'gRPC',
+//   'PostgreSQL', 'Kubernetes', 'GCP'
+// ];
+
+const links = [
+  { name: 'GitHub', href: 'https://github.com/doannc2212', label: '369 stars' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/doannc2212' },
+  { name: 'Email', href: 'mailto:doannc2212@gmail.com' },
+];
+---
+
+<BaseLayout title="Nguyen Cong Doan">
+  <section class="max-w-2xl mx-auto px-4 py-20">
+    <div class="space-y-8">
+      <!-- Intro -->
+      <div class="space-y-4">
+        <p class="text-zen-muted font-mono text-sm">Hi, I'm</p>
+        <h1 class="text-4xl font-bold tracking-tight">Nguyen Cong Doan</h1>
+        <p class="text-zen-muted text-lg leading-relaxed">
+          Fullstack developer building things that scale.
+          Currently shipping enterprise software at <span class="text-zen-text">Cyberlogitec</span> for
+          <span class="text-zen-accent">ONE</span> — top 6 global shipping.
+        </p>
+      </div>
+
+      <!-- Stack -->
+      <!-- <div class="flex flex-wrap gap-2"> -->
+      <!--   {stack.map((tech) => ( -->
+      <!--     <span class="text-xs font-mono px-2 py-1 bg-zen-surface border border-zen-border rounded text-zen-muted hover:text-zen-accent hover:border-zen-accent transition-colors cursor-default"> -->
+      <!--       {tech} -->
+      <!--     </span> -->
+      <!--   ))} -->
+      <!-- </div> -->
+
+      <!-- Bio -->
+      <div class="space-y-4 text-zen-muted">
+        <p>
+          4+ years deep in DDD, clean architecture, and making things fast.
+          I maintain the Linux section of <a href="https://github.com/sindresorhus/wallpaper" target="_blank" rel="noopener" class="text-zen-text hover:text-zen-accent transition-colors border-b border-zen-border hover:border-zen-accent">wallpaper.js</a> (500+ stars)
+          and build tools for the Flutter ecosystem.
+        </p>
+        <p>
+          Previously shipped banking UIs, ERP systems, and mobile apps.
+          FPT University alum.
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div class="flex gap-6 pt-4">
+        {links.map((link) => (
+          <a
+            href={link.href}
+            target={link.href.startsWith('http') ? '_blank' : undefined}
+            rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            class="group flex items-center gap-2 text-zen-muted hover:text-zen-accent transition-colors"
+          >
+            <span class="border-b border-transparent group-hover:border-zen-accent">
+              {link.name}
+            </span>
+            {link.label && (
+              <span class="text-xs font-mono text-zen-accent">{link.label}</span>
+            )}
+          </a>
+        ))}
+      </div>
+
+      <!-- CTA -->
+      <div class="flex gap-4 pt-4">
+        <a
+          href="/portfolio"
+          class="inline-flex items-center gap-2 px-4 py-2 bg-zen-accent text-white text-sm font-medium rounded-zen hover:opacity-90 transition-opacity"
+        >
+          View work
+          <span class="text-white/70">→</span>
+        </a>
+        <a
+          href="/blog"
+          class="inline-flex items-center gap-2 px-4 py-2 text-sm text-zen-muted hover:text-zen-text transition-colors"
+        >
+          Read blog
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Status -->
+  <section class="max-w-2xl mx-auto px-4 pb-20">
+    <div class="p-4 bg-zen-surface border border-zen-border rounded-zen">
+      <div class="flex items-center gap-3">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+        </span>
+        <span class="text-sm text-zen-muted">
+          Open to interesting opportunities
+        </span>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

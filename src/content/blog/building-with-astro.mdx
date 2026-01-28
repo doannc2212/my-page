@@ -1,0 +1,68 @@
+---
+title: 'Why I Chose Astro for My Personal Site'
+description: 'A look at why Astro is a great choice for personal websites and blogs, especially for developers who want performance without complexity.'
+pubDate: 2025-01-20
+tags: ['astro', 'web development', 'typescript']
+---
+
+# Why I Chose Astro for My Personal Site
+
+After working with React, Next.js, Vue, and Nuxt professionally, I wanted something different for my personal site. Something simpler. That's when I found Astro.
+
+## The Problem with SPA Frameworks for Content Sites
+
+Don't get me wrong - I love React and Next.js. I use them daily at Cyberlogitec for building CHORUS. But for a personal site that's mostly static content, shipping a full React runtime feels excessive.
+
+## Why Astro Works
+
+### Zero JavaScript by Default
+
+Astro ships zero JavaScript unless you need it. For a blog like this, that means:
+- Faster page loads
+- Better Core Web Vitals
+- Simpler mental model
+
+### Islands Architecture
+
+When I do need interactivity, I can use React, Vue, or any framework I want - but only for that specific component. The rest stays static.
+
+### MDX for Content
+
+I write blog posts in MDX, which gives me:
+- Markdown simplicity
+- Component flexibility when needed
+- Type-safe frontmatter with content collections
+
+## The Tech Stack
+
+| Technology | Purpose |
+|------------|---------|
+| Astro | Static site generation |
+| Tailwind CSS | Styling |
+| MDX | Blog content |
+| TypeScript | Type safety |
+
+## Code Example
+
+Here's how simple the content collection setup is:
+
+```typescript
+// src/content/config.ts
+import { defineCollection, z } from 'astro:content';
+
+const blog = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    pubDate: z.coerce.date(),
+    tags: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { blog };
+```
+
+## Conclusion
+
+For content-heavy sites, Astro is hard to beat. The developer experience is excellent, and the performance is outstanding. If you're building a blog or portfolio, give it a try.

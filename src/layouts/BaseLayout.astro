@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Personal website and blog' } = Astro.props;
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+    <script is:inline>
+      const theme = localStorage.getItem('theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col font-sans">
+    <header class="border-b border-zen-border">
+      <nav class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+        <a href="/" class="text-xl font-bold hover:text-zen-accent transition-colors">
+          Doan NC
+        </a>
+        <div class="flex items-center gap-6">
+          <ul class="flex gap-6">
+            <li>
+              <a
+                href="/"
+                class:list={[
+                  'hover:text-zen-accent transition-colors',
+                  currentPath === '/' ? 'text-zen-accent font-medium' : 'text-zen-muted',
+                ]}
+              >
+                Home
+              </a>
+            </li>
+            <li>
+              <a
+                href="/blog"
+                class:list={[
+                  'hover:text-zen-accent transition-colors',
+                  currentPath.startsWith('/blog') ? 'text-zen-accent font-medium' : 'text-zen-muted',
+                ]}
+              >
+                Blog
+              </a>
+            </li>
+            <li>
+              <a
+                href="/portfolio"
+                class:list={[
+                  'hover:text-zen-accent transition-colors',
+                  currentPath === '/portfolio' ? 'text-zen-accent font-medium' : 'text-zen-muted',
+                ]}
+              >
+                Portfolio
+              </a>
+            </li>
+          </ul>
+          <ThemeToggle />
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-zen-border mt-auto">
+      <div class="max-w-4xl mx-auto px-4 py-6 text-center text-zen-muted">
+        <p>&copy; {new Date().getFullYear()} Nguyen Cong Doan. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

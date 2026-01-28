@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --zen-bg: #fafafa;
+    --zen-surface: #ffffff;
+    --zen-border: #e5e5e5;
+    --zen-muted: #666666;
+    --zen-text: #171717;
+    --zen-accent: #f76f53;
+  }
+
+  .dark {
+    --zen-bg: #111111;
+    --zen-surface: #1a1a1a;
+    --zen-border: #2a2a2a;
+    --zen-muted: #888888;
+    --zen-text: #f0f0f0;
+    --zen-accent: #f76f53;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--zen-bg);
+    color: var(--zen-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(247, 111, 83, 0.3);
+  }
+}

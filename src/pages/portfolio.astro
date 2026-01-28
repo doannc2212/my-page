@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = [
+  {
+    title: 'CHORUS - Ocean Network Express',
+    description: 'Enterprise-scale modernization initiative for ONE (top 6 global shipping company). Developed Special Cargo Booking Module with micro frontends architecture, comprehensive testing suite, and monitoring with Datadog.',
+    technologies: ['Next.js', 'NestJS', 'GraphQL', 'gRPC', 'Kafka', 'PostgreSQL', 'Kubernetes', 'GCP'],
+    highlights: [
+      'Domain-Driven Design with C4 diagrams',
+      'Micro frontends architecture',
+      'ArgoCD deployments and Terraform infrastructure',
+    ],
+  },
+  {
+    title: 'Sumika Kanri - SBI Sumishin Bank',
+    description: 'Borrowing contract UI with customer and staff interfaces. Achieved 10-30% performance improvement in render time with diffing interface for change tracking.',
+    technologies: ['React.js', 'Redux', 'SCSS', 'TypeScript'],
+    highlights: [
+      '10-30% render time improvement',
+      'Diffing interface for change tracking',
+      'Customer and staff dual interfaces',
+    ],
+  },
+  {
+    title: 'Sense ERP',
+    description: 'Full-featured ERP system built from scratch. Reduced load time from 1500ms to 900ms with PWA implementation. Created Excel-like data grid component.',
+    technologies: ['React.js', 'MUI', 'Redux', 'PWA', 'Node.js'],
+    highlights: [
+      '40% load time reduction with PWA',
+      '20% faster build, 15% smaller bundle',
+      'Excel-like data grid component',
+    ],
+  },
+  {
+    title: 'wallpaper.js',
+    description: 'Open source project with 500+ stars. Maintainer of the Linux section and contributor to v7.2.0 release.',
+    technologies: ['Node.js', 'TypeScript', 'Linux'],
+    github: 'https://github.com/sindresorhus/wallpaper',
+    highlights: [
+      '500+ GitHub stars',
+      'Linux section maintainer',
+      'Contributor to v7.2.0',
+    ],
+  },
+  {
+    title: 'vnpay_client',
+    description: 'Dart/Flutter package for VNPay payment integration, making it easy for Vietnamese developers to integrate payment processing in their mobile apps.',
+    technologies: ['Dart', 'Flutter'],
+    github: 'https://github.com/doannc2212/vnpay_client',
+  },
+  {
+    title: 'stub',
+    description: 'API mocking tool for development and testing. Helps developers create mock API responses quickly.',
+    technologies: ['TypeScript', 'Node.js'],
+    github: 'https://github.com/doannc2212/stub',
+  },
+];
+
+const experience = [
+  {
+    company: 'Cyberlogitec Vietnam',
+    role: 'Fullstack Developer',
+    period: 'Mar 2024 - Present',
+    description: 'Developing CHORUS - enterprise modernization of booking system for Ocean Network Express (top 6 global shipping company).',
+    highlights: [
+      'Participating in Domain-Driven Design sessions and creating C4/conceptual diagrams',
+      'Developing ServiceNow extensions for Chromium-based browsers',
+      'Managing merge/deployments via ArgoCD',
+      'Providing technical solutions for US clients',
+      'Hosting knowledge-sharing seminars',
+    ],
+  },
+  {
+    company: 'ItBee Solution',
+    role: 'Fullstack Developer',
+    period: 'Mar 2022 - Oct 2024',
+    description: 'Built web applications and mentored junior developers. Focused on UI testing and performance optimization.',
+    highlights: [
+      'Mentored junior developers',
+      'UI testing and performance optimization using Chrome DevTools',
+      'Established CI/CD pipelines',
+    ],
+  },
+  {
+    company: 'Sense ERP',
+    role: 'Fullstack Developer',
+    period: 'Jan 2021 - Aug 2022',
+    description: 'Developed UI components for enterprise applications and built multi-tenancy ERP systems.',
+    highlights: [
+      'Developed UI components for Toyomi Plastic MRP application',
+      'Built multi-tenancy ERP application',
+      'Scaffolded microservices-based recruitment platform',
+    ],
+  },
+  {
+    company: 'FPT Software',
+    role: 'Software Engineer',
+    period: 'Aug 2020 - Jan 2021',
+    description: 'Mobile development focusing on offline synchronization features.',
+    highlights: [
+      'Developed offline account synchronization features',
+      'Shipped Halliburton IntelliSync mobile application',
+    ],
+  },
+];
+
+const education = {
+  school: 'FPT University',
+  degree: 'Bachelor in Software Engineering',
+  period: 'Sep 2017 - Jan 2023',
+  location: 'Ho Chi Minh, Vietnam',
+};
+---
+
+<BaseLayout title="Portfolio - Nguyen Cong Doan" description="My projects and work experience">
+  <section class="max-w-4xl mx-auto px-4 py-16">
+    <h1 class="text-4xl font-bold mb-4">Portfolio</h1>
+    <p class="text-zen-muted mb-12">
+      4+ years of experience building enterprise applications.
+    </p>
+
+    <!-- Projects Section -->
+    <div class="mb-16">
+      <h2 class="text-2xl font-bold mb-8">Projects</h2>
+      <div class="grid gap-6">
+        {projects.map((project) => (
+          <article class="bg-zen-surface border border-zen-border rounded-zen p-6 hover:border-zen-accent transition-colors">
+            <div class="flex items-start justify-between mb-2">
+              <h3 class="text-xl font-semibold">{project.title}</h3>
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-sm text-zen-accent hover:underline"
+                >
+                  GitHub
+                </a>
+              )}
+            </div>
+            <p class="text-zen-muted mb-4">
+              {project.description}
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              {project.technologies.map((tech) => (
+                <span class="text-xs px-2 py-1 bg-zen-bg border border-zen-border text-zen-accent rounded">
+                  {tech}
+                </span>
+              ))}
+            </div>
+            {project.highlights && (
+              <ul class="text-sm text-zen-muted space-y-1">
+                {project.highlights.map((highlight) => (
+                  <li class="flex items-center gap-2">
+                    <span class="text-zen-accent">-</span>
+                    {highlight}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <!-- Experience Section -->
+    <div class="mb-16">
+      <h2 class="text-2xl font-bold mb-8">Work Experience</h2>
+      <div class="space-y-8">
+        {experience.map((job) => (
+          <article class="border-l-2 border-zen-accent pl-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+              <h3 class="text-xl font-semibold">{job.role}</h3>
+              <span class="text-sm text-zen-muted">
+                {job.period}
+              </span>
+            </div>
+            <p class="text-zen-accent mb-3">{job.company}</p>
+            <p class="text-zen-muted mb-3">
+              {job.description}
+            </p>
+            <ul class="list-disc list-inside text-zen-muted space-y-1 text-sm">
+              {job.highlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <!-- Education Section -->
+    <div>
+      <h2 class="text-2xl font-bold mb-8">Education</h2>
+      <article class="border-l-2 border-zen-accent pl-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+          <h3 class="text-xl font-semibold">{education.degree}</h3>
+          <span class="text-sm text-zen-muted">
+            {education.period}
+          </span>
+        </div>
+        <p class="text-zen-accent mb-1">{education.school}</p>
+        <p class="text-sm text-zen-muted">{education.location}</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
