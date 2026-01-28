@@ -114,7 +114,7 @@ const education = {
 ---
 
 <BaseLayout title="Portfolio - Nguyen Cong Doan" description="My projects and work experience">
-  <section class="max-w-4xl mx-auto px-4 py-16">
+  <section class="max-w-4xl mx-auto px-4 py-16 fade-in">
     <h1 class="text-4xl font-bold mb-4">Portfolio</h1>
     <p class="text-zen-muted mb-12">
       4+ years of experience building enterprise applications.
@@ -123,9 +123,9 @@ const education = {
     <!-- Projects Section -->
     <div class="mb-16">
       <h2 class="text-2xl font-bold mb-8">Projects</h2>
-      <div class="grid gap-6">
+      <div class="grid gap-6 stagger-children">
         {projects.map((project) => (
-          <article class="bg-zen-surface border border-zen-border rounded-zen p-6 hover:border-zen-accent transition-colors">
+          <article class="bg-zen-surface border border-zen-border rounded-zen p-6 hover:border-zen-accent transition-all duration-200 card-hover">
             <div class="flex items-start justify-between mb-2">
               <h3 class="text-xl font-semibold">{project.title}</h3>
               {project.github && (
